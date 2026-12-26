@@ -5,64 +5,65 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Urban Ethnographers: three home page templates</title>
-<meta name="description" content="Three design directions for the Urban Ethnographers home page, built with the client's own words, photographs, colours and typeface.">
-<link rel="icon" href="1/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<meta name="description" content="Three colourful design directions for the Urban Ethnographers home page, in the client's navy, yellow and teal.">
+<link rel="icon" href="shared/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  :root { --navy: #012f43; --yellow: #ffce04; --teal: #7ebec5; --ease: cubic-bezier(.2,.7,.2,1); }
   *, *::before, *::after { box-sizing: border-box; }
   html, body { margin: 0; }
-  body { font: 400 16px/1.6 Poppins, system-ui, sans-serif; color: #1d1d23; background: #f6f5f1; }
-  .wrap { width: min(100% - 48px, 1280px); margin-inline: auto; }
-  header { padding: 72px 0 48px; }
-  h1 { font-weight: 500; font-size: clamp(32px, 4vw, 52px); line-height: 1.08; letter-spacing: -0.03em; margin: 0; max-width: 18ch; }
-  header p { max-width: 60ch; margin: 20px 0 0; color: #55545a; font-size: 18px; }
-  ul { list-style: none; padding: 0; margin: 0 0 96px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  @media (max-width: 1023px) { ul { grid-template-columns: minmax(0, 1fr); } }
-  a.card { display: grid; gap: 16px; color: inherit; text-decoration: none; }
-  .shot { aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; background: #ecebe5; outline: 1px solid rgb(0 0 0 / 0.08); }
-  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform 600ms cubic-bezier(.2,.7,.2,1); }
-  a.card:hover .shot img { transform: scale(1.03); }
-  .num { font-size: 13px; font-weight: 500; color: #67666a; }
-  h2 { font-weight: 500; font-size: 22px; letter-spacing: -0.01em; margin: 2px 0 0; }
-  .card p { margin: 0; color: #3b3b42; }
-  .swatches { display: flex; gap: 6px; }
-  .swatches i { width: 18px; height: 18px; border-radius: 999px; outline: 1px solid rgb(0 0 0 / 0.12); }
-  .open { font-weight: 500; color: #012f43; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-  a.card:hover .open { text-decoration-thickness: 2px; }
+  body { font: 400 16px/1.6 Poppins, system-ui, sans-serif; color: #14212b; background: var(--navy); }
+  .wrap { width: min(100% - 48px, 1320px); margin-inline: auto; }
+  header { color: #fff; padding: 72px 0 56px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
+  h1 { font-weight: 500; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.04; letter-spacing: -0.035em; margin: 0; max-width: 14ch; }
+  h1 em { font-style: normal; color: var(--yellow); }
+  header p { margin: 20px 0 0; max-width: 46ch; color: rgb(255 255 255 / .75); font-size: 18px; }
+  .dots { display: flex; gap: 10px; } .dots i { width: 44px; height: 44px; border-radius: 50%; }
+  ul { list-style: none; padding: 0; margin: 0 0 96px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  @media (max-width: 1023px) { ul { grid-template-columns: 1fr; } header { grid-template-columns: 1fr; } }
+  a.card { display: flex; flex-direction: column; height: 100%; border-radius: 24px; overflow: hidden; text-decoration: none; color: var(--navy); background: var(--c); transition: transform .35s var(--ease), box-shadow .35s; }
+  a.card:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -30px rgb(0 0 0 / .6); }
+  li:nth-child(1) { --c: var(--yellow); } li:nth-child(2) { --c: var(--teal); } li:nth-child(3) { --c: #fff; }
+  .shot { aspect-ratio: 16 / 10; overflow: hidden; margin: 12px 12px 0; border-radius: 16px; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .8s var(--ease); }
+  a.card:hover .shot img { transform: scale(1.04); }
+  .body { padding: 22px 26px 28px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .num { font-size: 14px; font-weight: 600; }
+  h2 { font-weight: 500; font-size: 28px; letter-spacing: -0.02em; margin: 0; line-height: 1.1; }
+  .body p { margin: 0; flex: 1; }
+  .open { margin-top: 10px; display: inline-flex; align-items: center; gap: 10px; font-weight: 600; }
+  .open span { width: 36px; height: 36px; border-radius: 50%; background: var(--navy); color: var(--yellow); display: grid; place-items: center; transition: transform .35s var(--ease); }
+  a.card:hover .open span { transform: rotate(-45deg); }
 </style>
 </head>
 <body>
 <header class="wrap">
-  <h1>Three home page templates for Urban Ethnographers</h1>
-  <p>The same client words, field photographs, colours and Poppins typeface, laid out three different ways. Each one opens as a full, working page.</p>
+  <div>
+    <h1>Three home page templates for <em>Urban Ethnographers</em></h1>
+    <p>All three use the client’s navy, yellow and teal, their own field photographs and words, and Poppins. Each opens as a full, working page.</p>
+  </div>
+  <div class="dots" aria-hidden="true"><i style="background:#fff"></i><i style="background:var(--yellow)"></i><i style="background:var(--teal)"></i></div>
 </header>
 <main class="wrap">
   <ul>
     <li><a class="card" href="1/">
-      <div class="shot"><img src="1/share.jpg" alt="Template 1: the split hero with the participatory map photograph"></div>
-      <span class="num">Template 1</span>
-      <h2>Field notes</h2>
-      <p>Paper and navy. A split hero, the four research areas pinned beside one changing photograph, the go-to statement lighting up word by word, and the sectors on a navy band.</p>
-      <span class="swatches" aria-hidden="true"><i style="background:#f6f5f1"></i><i style="background:#012f43"></i><i style="background:#ffce04"></i></span>
-      <span class="open">Open template 1</span>
+      <div class="shot"><img src="1/share.jpg" alt="Template 1: navy hero with photographs in arches and a teal disc"></div>
+      <div class="body"><span class="num">Template 1</span><h2>Colour Field</h2>
+        <p>A navy hero with field photographs in arches, the about lines as navy, yellow and teal tiles, services as colour cards, TRACE on navy, a teal quote slider and a yellow contact band.</p>
+        <span class="open"><span>→</span>Open template 1</span></div>
     </a></li>
     <li><a class="card" href="2/">
-      <div class="shot"><img src="2/share.jpg" alt="Template 2: the full-bleed field photograph with the headline in a pale yellow box"></div>
-      <span class="num">Template 2</span>
-      <h2>Sector stories</h2>
-      <p>Pale yellow and navy. A full-bleed field photograph, a picture that develops like a print, services whose photograph follows the pointer, and TRACE told in five full-width photographs.</p>
-      <span class="swatches" aria-hidden="true"><i style="background:#fbf3d2"></i><i style="background:#012f43"></i><i style="background:#ffce04"></i></span>
-      <span class="open">Open template 2</span>
+      <div class="shot"><img src="2/share.jpg" alt="Template 2: the logo's three figures in navy, yellow and teal holding field photographs"></div>
+      <div class="body"><span class="num">Template 2</span><h2>Three Forms</h2>
+        <p>The logo’s three figures carry the page: field photographs inside them in the hero, the thinking behind the logo, TRACE as a coloured timeline and the team standing in navy, yellow and teal arches.</p>
+        <span class="open"><span>→</span>Open template 2</span></div>
     </a></li>
     <li><a class="card" href="3/">
-      <div class="shot"><img src="3/share.jpg" alt="Template 3: the TEDx stage as a cinema frame with the headline in a navy box"></div>
-      <span class="num">Template 3</span>
-      <h2>The talk</h2>
-      <p>White and teal. Dr Padmini Ram's TEDx stage as a cinema frame that opens the talk, the about line lighting up word by word, linked service tiles, and the director's credentials beside her portrait.</p>
-      <span class="swatches" aria-hidden="true"><i style="background:#ffffff"></i><i style="background:#7ebec5"></i><i style="background:#012f43"></i></span>
-      <span class="open">Open template 3</span>
+      <div class="shot"><img src="3/share.jpg" alt="Template 3: a mosaic of photographs and navy, yellow and teal tiles"></div>
+      <div class="body"><span class="num">Template 3</span><h2>Mosaic</h2>
+        <p>A magazine-style mosaic of photographs and colour tiles with the TEDx talk, a yellow statement band, services in a switching panel, a sector mosaic and TRACE as five colour strips that open.</p>
+        <span class="open"><span>→</span>Open template 3</span></div>
     </a></li>
   </ul>
 </main>
