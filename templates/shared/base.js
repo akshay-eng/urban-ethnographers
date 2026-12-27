@@ -52,3 +52,37 @@ document.querySelectorAll('[data-strips]').forEach(root => {
   items.forEach((s, k) => { s.querySelector('button')?.addEventListener('click', () => open(k)); s.addEventListener('pointerenter', e => e.pointerType === 'mouse' && open(k)); });
   open(0);
 });
+
+// photo cycling: [data-cycle] holds several <img> (the first .on); cycles while the pointer is on its [data-cycle-host]
+document.querySelectorAll('[data-cycle]').forEach((ph) => {
+  const imgs = [...ph.querySelectorAll('img')];
+  if (imgs.length < 2) return;
+  const dots = ph.querySelector('.dots');
+  if (dots) dots.innerHTML = imgs.map((_, k) => `<i${k ? '' : ' class="on"'}></i>`).join('');
+  let i = 0, t;
+  const show = (n) => { i = n % imgs.length; imgs.forEach((im, k) => im.classList.toggle('on', k === i)); dots && [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i)); };
+  const host = ph.closest('[data-cycle-host]') || ph;
+  host.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse' || reduce) return; clearInterval(t); show(i + 1); t = setInterval(() => show(i + 1), 1500); });
+  host.addEventListener('pointerleave', () => clearInterval(t));
+});
+
+// scrollers: [data-scroller] with a [data-view], [data-sprev] / [data-snext] buttons, an optional [data-prog] and data-auto (ms)
+document.querySelectorAll('[data-scroller]').forEach((root) => {
+  const view = root.querySelector('[data-view]');
+  if (!view) return;
+  const prog = root.querySelector('[data-prog]');
+  const step = () => { const c = view.querySelector('li'); return c ? c.getBoundingClientRect().width + 20 : view.clientWidth * 0.8; };
+  const upd = () => { const max = view.scrollWidth - view.clientWidth; prog && prog.style.setProperty('--p', `${Math.max(10, max > 0 ? (view.scrollLeft / max) * 100 : 100)}%`); };
+  view.addEventListener('scroll', upd, { passive: true }); upd();
+  const go = (d) => {
+    const max = view.scrollWidth - view.clientWidth - 2;
+    if (d > 0 && view.scrollLeft >= max) view.scrollTo({ left: 0, behavior: 'smooth' });
+    else if (d < 0 && view.scrollLeft <= 2) view.scrollTo({ left: max, behavior: 'smooth' });
+    else view.scrollBy({ left: d * step(), behavior: 'smooth' });
+  };
+  root.querySelector('[data-sprev]')?.addEventListener('click', () => go(-1));
+  root.querySelector('[data-snext]')?.addEventListener('click', () => go(1));
+  const auto = +root.dataset.auto || 0; let t;
+  const run = () => { clearInterval(t); if (auto && !reduce) t = setInterval(() => { if (document.visibilityState === 'visible') go(1); }, auto); };
+  root.addEventListener('pointerenter', () => clearInterval(t)); root.addEventListener('pointerleave', run); run();
+});

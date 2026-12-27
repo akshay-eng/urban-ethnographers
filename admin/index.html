@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Visitor analytics · Urban Ethnographers</title>
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --navy: #012f43; --navy-3: #0d3d53; --yellow: #ffce04; --teal: #7ebec5; --teal-2: #2b727b; --teal-bg: #eef6f7; --paper: #f5f6f4; --ink: #17232c; --text: #3a4650; --muted: #6b7680; --line: #e3e7ea; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font: 400 14px/1.55 Poppins, system-ui, sans-serif; color: var(--text); background: var(--paper); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { margin: 0; color: var(--ink); font-weight: 600; letter-spacing: -0.01em; }
+  button, select, input { font: inherit; }
+  .wrap { width: min(100% - 40px, 1320px); margin-inline: auto; }
+  header.top { background: var(--navy); color: #fff; }
+  header.top .wrap { display: flex; align-items: center; gap: 18px; height: 64px; }
+  header.top b { font-weight: 600; font-size: 16px; }
+  header.top span.sub { color: rgb(255 255 255 / .6); font-size: 13px; }
+  header.top .sp { flex: 1; }
+  .live { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; background: rgb(255 255 255 / .1); padding: 6px 12px; border-radius: 99px; }
+  .live i { width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 4px rgb(61 220 132 / .2); }
+  .seg { display: inline-flex; background: rgb(255 255 255 / .1); border-radius: 8px; padding: 3px; }
+  .seg button { border: 0; background: none; color: rgb(255 255 255 / .75); padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+  .seg button.on { background: #fff; color: var(--navy); font-weight: 600; }
+  .ghost { border: 1px solid rgb(255 255 255 / .3); background: none; color: #fff; border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+  main { padding: 24px 0 64px; }
+  .grid { display: grid; gap: 16px; }
+  .kpis { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+  .kpi .l { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+  .kpi .v { font-size: 26px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; margin-top: 4px; line-height: 1.1; }
+  .kpi .h { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .card h2 { font-size: 15px; margin-bottom: 14px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .card h2 small { font-weight: 400; color: var(--muted); font-size: 12.5px; }
+  .two { grid-template-columns: 2fr 1fr; } .three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .half { grid-template-columns: 1fr 1fr; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 12px; font-weight: 500; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th.n, td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.click { cursor: pointer; } tr.click:hover td { background: var(--teal-bg); } tr.sel td { background: #fff8d6; }
+  .path { color: var(--navy); font-weight: 500; word-break: break-all; }
+  .bars { display: grid; gap: 8px; }
+  .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; font-size: 13px; }
+  .bar .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+  .bar .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bar .track { grid-column: 1 / -1; height: 7px; background: var(--teal-bg); border-radius: 99px; overflow: hidden; }
+  .bar .track i { display: block; height: 100%; background: var(--navy); border-radius: 99px; }
+  .bar.y .track i { background: var(--yellow); } .bar.t2 .track i { background: var(--teal); }
+  .empty { color: var(--muted); font-size: 13px; padding: 8px 0; }
+  .chart svg { width: 100%; height: 220px; display: block; }
+  .legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--muted); } .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .pagehead { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 8px 0 14px; }
+  .pagehead h2 { font-size: 18px; }
+  .pagehead select { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff; max-width: 100%; }
+  .heat { position: relative; overflow: auto; max-height: 820px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .heat__size { position: relative; overflow: hidden; }
+  .heat__in { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .heat iframe { border: 0; display: block; pointer-events: none; }
+  .heat canvas { position: absolute; inset: 0; pointer-events: none; }
+  .note { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+  .tl { display: grid; gap: 0; max-height: 520px; overflow: auto; }
+  .tl div { display: grid; grid-template-columns: 70px 92px minmax(0, 1fr); gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .tl .ty { font-weight: 600; } .tl .ty.pageview { color: var(--navy); } .tl .ty.click { color: var(--teal-2); } .tl .ty.section { color: #8a6d00; } .tl .ty.submit { color: #b42318; }
+  .tl .ts { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; font-size: 11.5px; padding: 2px 8px; border-radius: 99px; background: var(--teal-bg); color: var(--teal-2); font-weight: 500; }
+  .login { min-height: 100svh; display: grid; place-items: center; padding: 24px; background: var(--navy); }
+  .login form { width: min(420px, 100%); background: #fff; border-radius: 14px; padding: 32px; }
+  .login h1 { font-size: 22px; } .login p { margin: 8px 0 20px; color: var(--muted); }
+  .login label { display: block; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+  .login input { width: 100%; border: 1px solid #cfd6db; border-radius: 8px; padding: 12px 14px; font-family: ui-monospace, Menlo, monospace; }
+  .login button { margin-top: 16px; width: 100%; height: 46px; border: 0; border-radius: 8px; background: var(--navy); color: #fff; font-weight: 600; cursor: pointer; }
+  .login .err { color: #b42318; margin-top: 12px; min-height: 1.4em; }
+  .hide { display: none !important; }
+  @media (max-width: 1100px) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } .two, .three, .half { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .kpis { grid-template-columns: 1fr 1fr; } header.top .wrap { flex-wrap: wrap; height: auto; padding: 12px 0; } }
+</style>
+</head>
+<body>
+<section class="login" id="login">
+  <form id="loginForm">
+    <h1>Visitor analytics</h1>
+    <p>Urban Ethnographers website. Enter the admin key to see how visitors use the site.</p>
+    <label for="key">Admin key</label>
+    <input id="key" autocomplete="off" spellcheck="false" required>
+    <button type="submit">Open the dashboard</button>
+    <div class="err" id="loginErr" role="alert"></div>
+  </form>
+</section>
+
+<div id="app" class="hide">
+  <header class="top"><div class="wrap">
+    <b>Visitor analytics</b><span class="sub">Urban Ethnographers</span>
+    <span class="sp"></span>
+    <span class="live"><i></i><span id="active">0</span> on the site now</span>
+    <div class="seg" id="range"><button data-d="1">24 h</button><button data-d="7">7 days</button><button data-d="30" class="on">30 days</button><button data-d="90">90 days</button></div>
+    <button class="ghost" id="logout">Sign out</button>
+  </div></header>
+
+  <main class="wrap">
+    <div class="grid kpis" id="kpis"></div>
+
+    <div class="grid two" style="margin-top:16px">
+      <div class="card chart"><h2>Visitors and page views by day <span class="legend"><span><i style="background:var(--navy)"></i>Page views</span><span><i style="background:var(--yellow)"></i>Visitors</span></span></h2><div id="chart"></div></div>
+      <div class="card"><h2>Where visitors come from</h2><div class="bars" id="refs"></div></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2>Pages <small>Select a page to see how people use it</small></h2>
+      <div style="overflow:auto"><table id="pages"></table></div>
+    </div>
+
+    <div class="pagehead"><h2 id="pageTitle">Page detail</h2><select id="pageSel" aria-label="Page"></select></div>
+    <div class="grid three">
+      <div class="card"><h2>Sections reached <small>% of page views</small></h2><div class="bars" id="sections"></div></div>
+      <div class="card"><h2>How far people scroll <small>page views</small></h2><div class="bars" id="depth"></div></div>
+      <div class="card"><h2>Most clicked <small>clicks</small></h2><div class="bars" id="clicks"></div></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2>Click heatmap <small id="heatInfo"></small></h2>
+      <div class="heat" id="heat"><div class="heat__size" id="heatSize"><div class="heat__in" id="heatIn"><iframe id="heatFrame" title="Page preview" loading="lazy"></iframe><canvas id="heatCanvas"></canvas></div></div></div>
+      <p class="note">Clicks from desktop screens, placed on the page as it looks at 1440 pixels wide. Brighter spots had more clicks.</p>
+    </div>
+
+    <div class="grid three" style="margin-top:16px">
+      <div class="card"><h2>Devices</h2><div class="bars" id="devices"></div></div>
+      <div class="card"><h2>Browsers</h2><div class="bars" id="browsers"></div></div>
+      <div class="card"><h2>Countries</h2><div class="bars" id="countries"></div></div>
+    </div>
+
+    <div class="grid half" style="margin-top:16px">
+      <div class="card"><h2>Recent visits <small>Select one to replay it</small></h2><div style="overflow:auto;max-height:560px"><table id="sessions"></table></div></div>
+      <div class="card"><h2>Visit timeline <small id="tlInfo">Choose a visit</small></h2><div class="tl" id="timeline"></div></div>
+    </div>
+    <p class="note" id="updated"></p>
+  </main>
+</div>
+
+<script>
+(() => {
+  const API = 'https://concepts.pulplabs.ai/ue-analytics/api';
+  const BASE = '/urban-ethnographers';
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmtN = (n) => (n == null ? '–' : Number(n).toLocaleString('en-IN'));
+  const fmtT = (ms) => { if (ms == null) return '–'; const s = Math.round(ms / 1000); return s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, '0')}s`; };
+  const fmtP = (p) => (p == null ? '–' : `${Math.round(p)}%`);
+  const short = (p) => (p || '/').replace(BASE, '') || '/';
+  const when = (ts) => new Date(ts).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  let key = localStorage.getItem('ue_admin_key') || '';
+  let days = 30, data = null, current = null, timer = null;
+  localStorage.setItem('ue_optout', '1'); // never count the admin's own visits
+
+  const get = async (p) => {
+    const r = await fetch(API + p, { headers: { authorization: `Bearer ${key}` } });
+    if (r.status === 401) throw new Error('auth');
+    if (!r.ok) throw new Error('server');
+    return r.json();
+  };
+
+  const bars = (el, rows, opts = {}) => {
+    const max = Math.max(1, ...rows.map((r) => r.n));
+    const total = opts.total || null;
+    el.innerHTML = rows.length ? rows.map((r) => `<div class="bar ${opts.cls || ''}"><span class="t" title="${esc(r.k)}">${esc(r.k || 'Unknown')}</span><span class="n">${opts.pct ? fmtP(r.p) : fmtN(r.n)}${total && !opts.pct ? ` · ${Math.round((r.n / total) * 100)}%` : ''}</span><span class="track"><i style="width:${Math.max(2, ((opts.pct ? r.p : r.n) / (opts.pct ? 100 : max)) * 100)}%"></i></span></div>`).join('') : '<p class="empty">No data in this period yet.</p>';
+  };
+
+  const chart = (rows) => {
+    const el = $('#chart');
+    if (!rows.length) { el.innerHTML = '<p class="empty">No visits in this period yet.</p>'; return; }
+    const W = 760, H = 220, P = { l: 36, r: 10, t: 12, b: 28 };
+    const max = Math.max(1, ...rows.map((r) => r.views));
+    const n = rows.length, bw = Math.max(2, (W - P.l - P.r) / n * 0.62);
+    const x = (i) => P.l + ((W - P.l - P.r) / n) * (i + 0.5);
+    const y = (v) => P.t + (H - P.t - P.b) * (1 - v / max);
+    const ticks = [0, Math.round(max / 2), max];
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Visitors and page views by day">`;
+    ticks.forEach((t) => { s += `<line x1="${P.l}" x2="${W - P.r}" y1="${y(t)}" y2="${y(t)}" stroke="#e3e7ea"/><text x="${P.l - 8}" y="${y(t) + 4}" font-size="11" text-anchor="end" fill="#6b7680">${t}</text>`; });
+    rows.forEach((r, i) => { s += `<rect x="${x(i) - bw / 2}" y="${y(r.views)}" width="${bw}" height="${H - P.b - y(r.views)}" rx="2" fill="#012f43"><title>${r.d}: ${r.views} page views, ${r.visitors} visitors</title></rect>`; });
+    s += `<polyline fill="none" stroke="#ffce04" stroke-width="3" stroke-linejoin="round" points="${rows.map((r, i) => `${x(i)},${y(r.visitors)}`).join(' ')}"/>`;
+    rows.forEach((r, i) => { s += `<circle cx="${x(i)}" cy="${y(r.visitors)}" r="3.5" fill="#ffce04"/>`; });
+    const step = Math.ceil(n / 8);
+    rows.forEach((r, i) => { if (i % step === 0 || i === n - 1) s += `<text x="${x(i)}" y="${H - 8}" font-size="11" text-anchor="middle" fill="#6b7680">${r.d.slice(5)}</text>`; });
+    el.innerHTML = s + '</svg>';
+  };
+
+  const render = () => {
+    const k = data.kpi;
+    const cards = [
+      ['Visitors', fmtN(k.visitors), 'unique browsers'], ['Visits', fmtN(k.sessions), 'sessions'], ['Page views', fmtN(k.views), ''],
+      ['Time on page', fmtT(k.dur), 'average, while visible'], ['Scroll depth', fmtP(k.scroll), 'average'], ['Bounce rate', k.bounce == null ? '–' : fmtP(k.bounce * 100), 'one page, under 10s'],
+      ['Clicks', fmtN(k.clicks), ''], ['Pages per visit', k.sessions ? (k.views / k.sessions).toFixed(1) : '–', ''],
+    ];
+    $('#kpis').innerHTML = cards.map(([l, v, h]) => `<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="h">${h || '&nbsp;'}</div></div>`).join('');
+    $('#active').textContent = k.active;
+    chart(data.days);
+    bars($('#refs'), data.refs.map((r) => ({ k: r.ref.startsWith('utm:') ? `Campaign: ${r.ref.slice(4)}` : r.ref, n: r.n })), { cls: 't2' });
+    const sum = (a) => a.reduce((t, r) => t + r.n, 0);
+    bars($('#devices'), data.devices, { total: sum(data.devices) });
+    bars($('#browsers'), data.browsers, { total: sum(data.browsers), cls: 't2' });
+    bars($('#countries'), data.countries, { total: sum(data.countries), cls: 'y' });
+    $('#pages').innerHTML = '<tr><th>Page</th><th class="n">Views</th><th class="n">Visitors</th><th class="n">Time on page</th><th class="n">Scroll</th><th class="n">Clicks</th></tr>' +
+      (data.pages.length ? data.pages.map((p) => `<tr class="click${p.path === current ? ' sel' : ''}" data-path="${esc(p.path)}"><td class="path">${esc(short(p.path))}</td><td class="n">${fmtN(p.views)}</td><td class="n">${fmtN(p.visitors)}</td><td class="n">${fmtT(p.dur)}</td><td class="n">${fmtP(p.scroll)}</td><td class="n">${fmtN(p.clicks)}</td></tr>`).join('') : '<tr><td colspan="6" class="empty">No page views in this period yet.</td></tr>');
+    $('#pageSel').innerHTML = data.pages.map((p) => `<option value="${esc(p.path)}"${p.path === current ? ' selected' : ''}>${esc(short(p.path))}</option>`).join('');
+    $('#sessions').innerHTML = '<tr><th>Started</th><th>Entry page</th><th>Device</th><th class="n">Pages</th><th class="n">Clicks</th><th class="n">Length</th></tr>' +
+      (data.sessions.length ? data.sessions.map((s) => `<tr class="click" data-sid="${esc(s.sid)}"><td>${when(s.start)}</td><td class="path">${esc(short(s.entry))}${s.ref ? `<br><span class="pill">${esc(s.ref)}</span>` : ''}</td><td>${esc(s.device)}<br><span style="color:var(--muted)">${esc([s.city, s.country].filter(Boolean).join(', '))}</span></td><td class="n">${s.pages}</td><td class="n">${s.clicks}</td><td class="n">${fmtT(s.last - s.start)}</td></tr>`).join('') : '<tr><td colspan="6" class="empty">No visits yet.</td></tr>');
+    $('#updated').textContent = `Updated ${new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata' })} IST. Refreshes every minute.`;
+    if (!current && data.pages[0]) current = data.pages[0].path;
+    if (current) loadPage(current);
+  };
+
+  const loadPage = async (path) => {
+    current = path;
+    document.querySelectorAll('#pages tr[data-path]').forEach((tr) => tr.classList.toggle('sel', tr.dataset.path === path));
+    $('#pageSel').value = path;
+    $('#pageTitle').textContent = `Page detail: ${short(path)}`;
+    const d = await get(`/page?days=${days}&path=${encodeURIComponent(path)}`);
+    const v = Math.max(1, d.views);
+    bars($('#sections'), d.sections.map((s) => ({ k: s.section, n: s.n, p: Math.min(100, (s.n / v) * 100) })), { pct: true });
+    const lab = { 0: 'Under 25%', 25: '25 to 50%', 50: '50 to 75%', 75: '75 to 90%', 100: 'To the end' };
+    bars($('#depth'), d.depth.map((r) => ({ k: lab[r.b], n: r.n })), { cls: 'y', total: d.depth.reduce((t, r) => t + r.n, 0) });
+    bars($('#clicks'), d.clicks.map((c) => ({ k: c.label + (c.section ? `  ·  ${c.section}` : ''), n: c.n })), { cls: 't2' });
+    heat(path, d.points);
+  };
+
+  const heat = (path, pts) => {
+    const desk = pts.filter((p) => (p.vw || 0) >= 1024);
+    const box = $('#heat'), inner = $('#heatIn'), fr = $('#heatFrame'), cv = $('#heatCanvas');
+    const hs = desk.map((p) => p.h).filter(Boolean).sort((a, b) => a - b);
+    const H = hs.length ? hs[Math.floor(hs.length / 2)] : 5000;
+    const W = 1440, scale = Math.min(1, (box.clientWidth - 2) / W);
+    inner.style.width = `${W}px`; inner.style.height = `${H}px`; inner.style.transform = `scale(${scale})`;
+    const size = $('#heatSize'); size.style.width = `${W * scale}px`; size.style.height = `${H * scale}px`;
+    box.style.height = `${Math.min(820, H * scale + 2)}px`;
+    fr.style.width = `${W}px`; fr.style.height = `${H}px`;
+    const url = location.origin + path;
+    if (fr.dataset.src !== url) { fr.dataset.src = url; fr.src = url; }
+    cv.width = W; cv.height = H; cv.style.width = `${W}px`; cv.style.height = `${H}px`;
+    const c = cv.getContext('2d');
+    c.clearRect(0, 0, W, H);
+    c.globalCompositeOperation = 'source-over';
+    desk.forEach((p) => {
+      const x = (p.x / 100) * W, y = p.y;
+      const g = c.createRadialGradient(x, y, 0, x, y, 34);
+      g.addColorStop(0, 'rgba(255, 60, 0, .42)'); g.addColorStop(.5, 'rgba(255, 170, 0, .22)'); g.addColorStop(1, 'rgba(255, 206, 4, 0)');
+      c.fillStyle = g; c.beginPath(); c.arc(x, y, 34, 0, Math.PI * 2); c.fill();
+    });
+    desk.forEach((p) => { c.fillStyle = 'rgba(1, 47, 67, .85)'; c.beginPath(); c.arc((p.x / 100) * W, p.y, 3, 0, Math.PI * 2); c.fill(); });
+    $('#heatInfo').textContent = `${desk.length} desktop clicks${pts.length - desk.length ? `, ${pts.length - desk.length} from phones and tablets not shown` : ''}`;
+  };
+
+  const loadSession = async (sid) => {
+    document.querySelectorAll('#sessions tr[data-sid]').forEach((tr) => tr.classList.toggle('sel', tr.dataset.sid === sid));
+    const d = await get(`/session?sid=${encodeURIComponent(sid)}`);
+    const ev = d.events, t0 = ev[0]?.ts || 0;
+    const f = ev[0];
+    $('#tlInfo').textContent = f ? `${f.device}, ${f.browser} on ${f.os}${f.country ? `, ${[f.city, f.country].filter(Boolean).join(', ')}` : ''}` : '';
+    const desc = (e) => {
+      if (e.type === 'pageview') return `Opened <b class="path">${esc(short(e.path))}</b>${e.ref ? ` from ${esc(e.ref)}` : ''}`;
+      if (e.type === 'section') return `Reached “${esc(e.section)}”`;
+      if (e.type === 'click') return `Clicked ${e.label ? `“${esc(e.label)}”` : 'the page'}${e.href ? ` <span style="color:var(--muted)">→ ${esc(e.href)}</span>` : ''}${e.section ? ` <span style="color:var(--muted)">in ${esc(e.section)}</span>` : ''}`;
+      if (e.type === 'submit') return `Sent the form “${esc(e.label)}”`;
+      if (e.type === 'leave') return `Left after ${fmtT(e.dur)}, scrolled ${fmtP(e.scroll)}`;
+      return `Still reading: ${fmtT(e.dur)}, scrolled ${fmtP(e.scroll)}`;
+    };
+    $('#timeline').innerHTML = ev.filter((e, i) => e.type !== 'ping' || i === ev.length - 1).map((e) => `<div><span class="ts">+${fmtT(e.ts - t0)}</span><span class="ty ${e.type}">${e.type === 'ping' ? 'reading' : e.type}</span><span>${desc(e)}</span></div>`).join('') || '<p class="empty">No events.</p>';
+  };
+
+  const refresh = async () => {
+    try { data = await get(`/summary?days=${days}`); render(); }
+    catch (e) { if (e.message === 'auth') logout('That key was not accepted.'); }
+  };
+  const start = async () => {
+    try { data = await get(`/summary?days=${days}`); }
+    catch (e) { $('#loginErr').textContent = e.message === 'auth' ? 'That key was not accepted.' : 'Could not reach the analytics service. Try again.'; return; }
+    localStorage.setItem('ue_admin_key', key);
+    $('#login').classList.add('hide'); $('#app').classList.remove('hide');
+    render();
+    clearInterval(timer); timer = setInterval(refresh, 60000);
+  };
+  const logout = (msg) => { localStorage.removeItem('ue_admin_key'); key = ''; clearInterval(timer); $('#app').classList.add('hide'); $('#login').classList.remove('hide'); $('#loginErr').textContent = msg || ''; };
+
+  $('#loginForm').addEventListener('submit', (e) => { e.preventDefault(); key = $('#key').value.trim(); start(); });
+  $('#logout').addEventListener('click', () => logout());
+  $('#range').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; days = +b.dataset.d; document.querySelectorAll('#range button').forEach((x) => x.classList.toggle('on', x === b)); refresh(); });
+  $('#pages').addEventListener('click', (e) => { const tr = e.target.closest('tr[data-path]'); if (tr) loadPage(tr.dataset.path); });
+  $('#pageSel').addEventListener('change', (e) => loadPage(e.target.value));
+  $('#sessions').addEventListener('click', (e) => { const tr = e.target.closest('tr[data-sid]'); if (tr) loadSession(tr.dataset.sid); });
+  addEventListener('resize', () => { if (data && current) loadPage(current); });
+
+  const fromLink = new URLSearchParams(location.search).get('k');
+  if (fromLink) { key = fromLink; history.replaceState(null, '', location.pathname); }
+  if (key) start();
+})();
+</script>
+</body>
+</html>
