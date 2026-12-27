@@ -119,6 +119,8 @@
   const ids = () => {
     let vid = '', sid = '';
     try { vid = localStorage.getItem('ue_vid') || ''; sid = JSON.parse(sessionStorage.getItem('ue_sess') || '{}').id || ''; } catch {}
+    // no tracker session (Do Not Track, opted out): a random id for this tab, so the per-session limit is per visitor
+    if (!sid) { try { sid = sessionStorage.getItem('ue_chat_sid') || ''; } catch {} if (!sid) { sid = 'c' + Math.random().toString(36).slice(2, 12); try { sessionStorage.setItem('ue_chat_sid', sid); } catch {} } }
     return { vid, sid };
   };
 
