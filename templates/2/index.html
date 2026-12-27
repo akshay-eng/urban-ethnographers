@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="no-js c2">
+<html lang="en" class="no-js p2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,127 +13,69 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/base.css">
 <style>
-.b-hero { padding: clamp(28px, 4vw, 56px) 0 0; overflow: hidden; }
-.b-hero__grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(40px, 5vw, 88px); align-items: end; }
-.b-hero__text { padding-bottom: clamp(24px, 5vw, 72px); }
-.b-hero h1 { font-size: clamp(38px, 4.6vw, 68px); color: var(--navy); }
-.b-hero h1 span { color: var(--teal-2); }
-.b-hero .lead { margin-top: 26px; color: var(--muted); max-width: 32em; }
-.b-hero .btns { margin-top: 34px; }
-.b-hero .btn--line { color: var(--navy); }
-.b-forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); align-items: end; height: clamp(440px, 66vh, 640px); }
-.b-form { margin: 0; height: var(--h); display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 1.2vw, 16px); animation: b-rise 1.1s var(--ease) both; animation-delay: var(--d); }
-.b-form__head { width: 46%; aspect-ratio: 1; border-radius: 50%; background: var(--c); flex: none; }
-.b-form__body { flex: 1; width: 100%; border-radius: 999px 999px 0 0; border: clamp(6px, .7vw, 10px) solid var(--c); border-bottom: 0; }
-.b-form--navy { --c: var(--navy); } .b-form--yellow { --c: var(--yellow); } .b-form--teal { --c: var(--teal); }
-.b-forms::after { content: ""; grid-column: 1 / -1; }
-@keyframes b-rise { from { opacity: 0; transform: translateY(60px); } }
-.b-base { height: 14px; background: var(--navy); }
-.b-facts { background: var(--navy); color: #fff; }
-.b-facts ul { list-style: none; margin: 0; padding: 26px 0 30px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-.b-facts li { display: flex; gap: 14px; align-items: center; font-weight: 500; line-height: 1.35; }
-.b-facts li i { width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 14px; color: var(--navy); }
-.b-facts li:nth-child(1) i { background: var(--yellow); } .b-facts li:nth-child(2) i { background: var(--teal); } .b-facts li:nth-child(3) i { background: #fff; } .b-facts li:nth-child(4) i { background: var(--yellow); }
+.contact { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
+.contact__dl { margin: 36px 0 0; display: grid; gap: 0; }
+.contact__dl div { display: grid; grid-template-columns: 90px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+.contact__dl div:last-child { border-bottom: 1px solid var(--line); }
+.contact__dl dt { font-weight: 600; color: var(--ink); font-size: 15px; }
+.contact__dl dd { margin: 0; font-size: 15px; }
+.contact__dl a { text-decoration: none; color: var(--navy); } .contact__dl a:hover { text-decoration: underline; }
+.contact__card { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: clamp(24px, 3vw, 40px); }
+@media (max-width: 1023px) { .contact { grid-template-columns: 1fr; } }
 
-.b-logo { background: var(--paper); }
-.b-logo__grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
-.b-logo .lead { margin-top: 22px; color: var(--muted); }
-.b-logo strong { display: block; margin-top: 22px; font-size: clamp(20px, 1.8vw, 26px); font-weight: 500; color: var(--navy); line-height: 1.3; }
-.b-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: end; }
-.b-point { border-radius: var(--r); padding: 26px 22px 24px; display: flex; flex-direction: column; gap: 18px; min-height: 300px; }
-.b-point:nth-child(2) { min-height: 360px; } .b-point:nth-child(3) { min-height: 330px; }
-.b-point .mini { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 54px; }
-.b-point .mini::before { content: ""; width: 22px; height: 22px; border-radius: 50%; background: var(--m); }
-.b-point .mini::after { content: ""; width: 54px; height: 40px; border-radius: 999px 999px 0 0; background: var(--m); }
-.b-point p { font-size: 18px; line-height: 1.4; font-weight: 500; }
-.b-point--navy { background: var(--navy); color: #fff; --m: var(--yellow); }
-.b-point--yellow { background: var(--yellow); color: var(--navy); --m: var(--navy); }
-.b-point--teal { background: var(--teal); color: var(--navy); --m: #fff; }
-
-.b-head { display: flex; justify-content: space-between; align-items: end; gap: 24px 48px; flex-wrap: wrap; margin-bottom: clamp(32px, 4vw, 56px); }
-.b-head .lead { margin-top: 14px; color: var(--muted); }
-.b-head h2 { color: var(--navy); }
-.b-list { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--navy); }
-.b-row { position: relative; display: grid; grid-template-columns: 72px 1.1fr 1.4fr 56px; gap: 24px; align-items: center; padding: 28px 16px; border-bottom: 1px solid var(--line); text-decoration: none; transition: background-color .35s var(--ease), padding .35s var(--ease); }
-.b-row:hover { background: var(--yellow-3); padding-left: 28px; }
-.b-row b { font-size: 15px; font-weight: 600; color: var(--teal-2); }
-.b-row h3 { color: var(--navy); }
-.b-row p { color: var(--muted); font-size: 15px; }
-.b-row .go { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: var(--yellow); transition: transform .35s var(--ease); }
-.b-row .go svg { width: 18px; height: 18px; }
-.b-row:hover .go { transform: rotate(-45deg); }
-.b-row .peek { position: absolute; right: 120px; top: 50%; width: 200px; aspect-ratio: 4 / 3; border-radius: 999px 999px 14px 14px; overflow: hidden; translate: 0 -50%; opacity: 0; scale: .85; transition: opacity .35s var(--ease), scale .45s var(--ease); pointer-events: none; z-index: 2; box-shadow: 0 20px 40px -24px rgb(1 47 67 / .6); }
-.b-row .peek img { width: 100%; height: 100%; object-fit: cover; }
-.b-row:hover .peek { opacity: 1; scale: 1; }
-
-.b-trace { background: var(--teal); color: var(--navy); }
-.b-trace .b-head .lead { color: var(--navy); opacity: .8; }
-.b-line { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; position: relative; }
-.b-line::before { content: ""; position: absolute; left: 36px; right: 36px; top: 36px; height: 2px; background: var(--navy); }
-.b-line li { position: relative; }
-.b-line .node { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; font-size: 30px; font-weight: 600; background: var(--c); color: var(--k, var(--navy)); position: relative; box-shadow: 0 0 0 8px var(--teal); transition: transform .4s var(--ease); }
-.b-line li:hover .node { transform: scale(1.08); }
-.b-line li:nth-child(1) { --c: var(--navy); --k: var(--yellow); } .b-line li:nth-child(2) { --c: var(--yellow); } .b-line li:nth-child(3) { --c: #fff; } .b-line li:nth-child(4) { --c: var(--navy); --k: var(--teal); } .b-line li:nth-child(5) { --c: var(--yellow); }
-.b-line h3 { margin-top: 26px; font-size: 20px; line-height: 1.25; }
-.b-line .sub { margin-top: 8px; font-weight: 600; font-size: 14px; }
-.b-line .t { margin-top: 12px; font-size: 15px; line-height: 1.6; opacity: .85; }
-
-.b-team ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; align-items: start; }
-.b-person figure { margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 12px; height: clamp(300px, 27vw, 400px); }
-.b-person .hd { width: 30%; aspect-ratio: 1; border-radius: 50%; background: var(--c); }
-.b-person .bd { width: 100%; aspect-ratio: 3 / 4; border-radius: 999px 999px 18px 18px; background: var(--c); overflow: hidden; position: relative; }
-.b-person .bd img { position: absolute; left: 50%; bottom: 0; width: 96%; height: 92%; object-fit: contain; object-position: 50% 100%; translate: -50% 0; transition: scale .6s var(--ease); transform-origin: 50% 100%; }
-.b-person:hover .bd img { scale: 1.05; }
-.b-person:nth-child(3n+1) { --c: var(--navy); } .b-person:nth-child(3n+2) { --c: var(--yellow); } .b-person:nth-child(3n+3) { --c: var(--teal); }
-.b-person:nth-child(odd) .bd { aspect-ratio: 3 / 3.6; }
-.b-person h3 { margin-top: 18px; font-size: 18px; color: var(--navy); letter-spacing: -0.01em; }
-.b-person p { margin-top: 4px; font-size: 14px; color: var(--muted); line-height: 1.4; }
-
-.b-voices { background: var(--paper); }
-.b-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.b-card { margin: 0; background: #fff; border-radius: var(--r); padding: 30px 28px; display: flex; flex-direction: column; gap: 24px; border-top: 6px solid var(--c); }
-.b-card:nth-child(1) { --c: var(--navy); } .b-card:nth-child(2) { --c: var(--yellow); } .b-card:nth-child(3) { --c: var(--teal); }
-.b-card blockquote { margin: 0; font-size: 18px; line-height: 1.55; color: var(--ink); flex: 1; }
-.b-card blockquote::before { content: "“"; display: block; width: 48px; height: 48px; border-radius: 50%; background: var(--c); color: #fff; font-size: 40px; line-height: 64px; text-align: center; margin-bottom: 18px; }
-.b-card:nth-child(2) blockquote::before { color: var(--navy); }
-.b-card figcaption { display: flex; gap: 14px; align-items: center; font-size: 14px; color: var(--muted); }
-.b-card figcaption img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: none; }
-.b-card figcaption b { display: block; color: var(--navy); font-size: 16px; font-weight: 600; }
-.b-logos { list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); background: #fff; border-radius: 0; }
-.b-logos li { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px; display: grid; place-items: center; }
-.b-logos img { height: 44px; width: 100%; object-fit: contain; }
-
-.b-contact { background: var(--navy); color: #fff; }
-.b-contact__grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
-.b-contact h2 em { font-style: normal; color: var(--yellow); }
-.b-contact .lead { margin-top: 18px; color: rgb(255 255 255 / .8); }
-.b-contact__info { margin-top: 36px; display: grid; gap: 10px; font-size: 16px; }
-.b-contact__info a { color: var(--teal); text-decoration: none; font-weight: 500; }
-.b-contact__mini { display: flex; gap: 12px; align-items: end; margin-top: 48px; height: 120px; }
-.b-contact__mini span { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 64px; }
-.b-contact__mini span::before { content: ""; width: 26px; height: 26px; border-radius: 50%; background: var(--c); }
-.b-contact__mini span::after { content: ""; width: 64px; height: var(--h); border-radius: 999px 999px 0 0; background: var(--c); }
-.b-contact__card { background: #fff; color: var(--ink); border-radius: var(--r); padding: clamp(24px, 3vw, 40px); }
-
+.i-hero { padding: clamp(56px, 7vw, 104px) 0 clamp(40px, 5vw, 64px); }
+.i-hero__grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: end; }
+.i-hero h1 { color: var(--navy); font-size: clamp(36px, 4.4vw, 62px); }
+.i-hero .lead { max-width: 30em; }
+.i-hero .btns { margin-top: 28px; }
+.i-band { height: clamp(300px, 38vw, 540px); }
+.i-band img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.i-strip { background: var(--navy); color: rgb(255 255 255 / .8); }
+.i-strip .wrap { display: flex; align-items: center; gap: 20px; padding: 22px 0; font-size: 15px; }
+.i-strip img { height: 40px; width: auto; background: #fff; border-radius: 6px; padding: 4px 8px; flex: none; }
+.i-intro__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); }
+.i-intro h2 { color: var(--navy); }
+.i-intro p + p { margin-top: 18px; }
+.i-intro .more { margin-top: 28px; }
+.i-svc__grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(40px, 5vw, 80px); align-items: start; }
+.i-svc .photo { position: sticky; top: 108px; aspect-ratio: 4 / 5; }
+.i-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.i-list a { display: grid; grid-template-columns: 44px 1fr 24px; gap: 4px 18px; padding: 24px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: background-color .25s; }
+.i-list a:hover { background: var(--paper); }
+.i-list b { font-size: 14px; font-weight: 600; color: var(--teal-2); padding-top: 3px; }
+.i-list h3 { color: var(--navy); }
+.i-list p { grid-column: 2; font-size: 15px; line-height: 1.6; }
+.i-list svg { grid-column: 3; grid-row: 1; width: 18px; height: 18px; color: var(--navy); margin-top: 4px; transition: transform .25s var(--ease); }
+.i-list a:hover svg { transform: translateX(4px); }
+.i-sec { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.i-sec .photo { aspect-ratio: 16 / 10; }
+.i-sec p { margin-top: 14px; font-weight: 600; color: var(--navy); }
+.i-trace { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgb(1 47 67 / .15); }
+.i-trace li { display: grid; grid-template-columns: 72px 1fr 1.3fr; gap: 24px; padding: 28px 0; border-bottom: 1px solid rgb(1 47 67 / .15); align-items: baseline; }
+.i-trace .l { font-size: 40px; font-weight: 600; color: var(--navy); line-height: 1; }
+.i-trace li:nth-child(odd) .l { color: var(--teal-2); }
+.i-trace h3 { font-size: 20px; color: var(--navy); }
+.i-trace .sub { margin-top: 6px; font-size: 14px; font-weight: 500; color: var(--muted); }
+.i-team { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+.i-team .photo { aspect-ratio: 4 / 5; background: var(--teal-bg); position: relative; }
+.i-team .photo img { object-fit: contain; object-position: 50% 100%; position: absolute; inset: 8% 0 0; height: 92%; }
+.i-team h3 { margin-top: 14px; font-size: 16px; color: var(--navy); }
+.i-team p { font-size: 14px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+.i-feature { margin: 0; display: grid; grid-template-columns: 300px 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; padding-bottom: clamp(40px, 5vw, 64px); border-bottom: 1px solid var(--line); }
+.i-feature .photo { aspect-ratio: 4 / 5; }
+.i-feature blockquote { margin: 0; font-size: clamp(22px, 2vw, 28px); line-height: 1.45; font-weight: 500; color: var(--navy); letter-spacing: -0.01em; }
+.i-feature .person { margin-top: 24px; }
+.i-two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 56px); margin-top: clamp(40px, 5vw, 64px); }
+.i-two blockquote { font-size: 17px; line-height: 1.6; }
 @media (max-width: 1023px) {
-  .b-hero__grid, .b-logo__grid, .b-contact__grid { grid-template-columns: 1fr; }
-  .b-forms { height: 420px; max-width: 560px; }
-  .b-facts ul { grid-template-columns: 1fr 1fr; }
-  .b-row { grid-template-columns: 48px 1fr 48px; } .b-row p { grid-column: 2; grid-row: 2; } .b-row .go { grid-row: 1 / 3; grid-column: 3; } .b-row .peek { display: none; }
-  .b-line { grid-template-columns: 1fr; gap: 28px; } .b-line::before { left: 35px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
-  .b-line li { display: grid; grid-template-columns: 72px 1fr; column-gap: 22px; } .b-line li > :not(.node) { grid-column: 2; } .b-line .node { grid-row: 1 / 5; } .b-line h3 { margin-top: 4px; }
-  .b-team ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .b-cards { grid-template-columns: 1fr; }
-  .b-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .i-hero__grid, .i-intro__grid, .i-svc__grid, .i-feature, .i-two { grid-template-columns: 1fr; }
+  .i-svc .photo { position: static; aspect-ratio: 16 / 10; }
+  .i-sec { grid-template-columns: 1fr 1fr; }
+  .i-trace li { grid-template-columns: 52px 1fr; } .i-trace li > p.t { grid-column: 2; }
+  .i-team { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .i-feature .photo { max-width: 240px; }
 }
-@media (max-width: 640px) {
-  .b-forms { height: 340px; }
-  .b-person figure { height: auto; }
-  .b-row { grid-template-columns: 30px 1fr 44px; gap: 6px 12px; padding: 22px 4px; } .b-row:hover { padding-left: 10px; } .b-row .go { width: 40px; height: 40px; }
-  .b-facts ul { grid-template-columns: 1fr; gap: 16px; }
-  .b-points { grid-template-columns: 1fr; } .b-point, .b-point:nth-child(n) { min-height: 0; }
-  .b-team ul { grid-template-columns: 1fr 1fr; }
-}
+@media (max-width: 640px) { .i-sec { grid-template-columns: 1fr 1fr; gap: 16px; } .i-sec p { font-size: 14px; } .i-team { grid-template-columns: 1fr 1fr; } .i-strip .wrap { align-items: flex-start; } }
 </style>
 </head>
 <body>
@@ -241,92 +183,95 @@ l-42 0 6 -46 c7 -68 48 -106 120 -112 105 -8 149 41 148 170 0 91 -14 111
 </g>
 </svg>
 </a>
-    <nav class="hdr__nav" aria-label="Main"><a href="#about">About</a><a href="#services">Services</a><a href="#trace">Process</a><a href="#team">Team</a><a href="#voices">Clients</a></nav>
-    <a class="btn btn--navy btn--sm" href="#contact">Get a quote</a>
+    <nav class="hdr__nav" aria-label="Main"><a href="#about">About</a><a href="#services">Services</a><a href="#sectors">Sectors</a><a href="#trace">Process</a><a href="#team">Team</a></nav>
+    <a class="btn btn--primary btn--sm" href="#contact">Get a quote</a>
     <button class="hdr__menu" type="button" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
   </div>
-  <nav class="hdr__sheet" aria-label="Main"><a href="#about">About</a><a href="#services">Services</a><a href="#trace">Process</a><a href="#team">Team</a><a href="#voices">Clients</a><a class="btn btn--navy" href="#contact">Get a quote<span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></nav>
+  <nav class="hdr__sheet" aria-label="Main"><a href="#about">About</a><a href="#services">Services</a><a href="#sectors">Sectors</a><a href="#trace">Process</a><a href="#team">Team</a><a class="btn btn--primary" href="#contact">Get a quote</a></nav>
 </header>
 
 <main id="top">
-  <section class="b-hero">
-    <div class="wrap b-hero__grid">
-      <div class="b-hero__text" data-r>
-        <h1 class="h1">Explore the dynamics of urban society <span>through ethnographic research.</span></h1>
-        <p class="lead">We help NGOs, CSR teams, foundations, and public institutions turn field realities into sharper programmes, stronger evaluations, and better decisions.</p>
-        <div class="btns"><a class="btn btn--navy" href="#contact">Get a quote<span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="btn btn--line btn--plain" href="#services">Here’s how we can help</a></div>
-      </div>
-      <div class="b-forms"><figure class="b-form b-form--navy" style="--h:66%;--d:0s"><span class="b-form__head" aria-hidden="true"></span><div class="ph b-form__body"><img src="../shared/img/education-2.webp" alt="A team member with a group of schoolchildren outside their school"></div></figure><figure class="b-form b-form--yellow" style="--h:100%;--d:.15s"><span class="b-form__head" aria-hidden="true"></span><div class="ph b-form__body"><img src="../shared/img/urban-1.webp" alt="Community members gathered around a participatory map drawn on the ground"></div></figure><figure class="b-form b-form--teal" style="--h:82%;--d:.3s"><span class="b-form__head" aria-hidden="true"></span><div class="ph b-form__body"><img src="../shared/img/health-1.webp" alt="A researcher taking notes at a community health and wellbeing camp"></div></figure></div>
+  <section class="i-hero">
+    <div class="wrap i-hero__grid">
+      <h1 class="h1" data-r>Explore the dynamics of urban society through ethnographic research</h1>
+      <div data-r style="--d:.08s"><p class="lead">We help NGOs, CSR teams, foundations, and public institutions turn field realities into sharper programmes, stronger evaluations, and better decisions.</p><div class="btns"><a class="btn btn--primary" href="#contact">Get a quote <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn btn--outline" href="#services">Our services</a></div></div>
     </div>
   </section>
-  <div class="b-facts">
-    <div class="wrap"><ul>
-      <li><i>6</i>Sectors, from education to urban and rural development</li>
-      <li><i>5</i>Steps in the UE TRACE process</li>
-      <li><i aria-hidden="true"></i>An all-women team</li>
-      <li><i>10k</i>Incubated at IIMB NSRCEL, Goldman Sachs 10k Women</li>
-    </ul></div>
-  </div>
+  <div class="i-band"><img src="../shared/img/climate-2.webp" alt="Field researchers walking down a village lane with community members"></div>
+  <div class="i-strip"><div class="wrap"><img src="../shared/img/iimb-nsrcel.webp" alt="IIMB NSRCEL"><span>Incubated at IIMB NSRCEL as part of the Goldman Sachs 10k Women accelerator program.</span></div></div>
 
-  <section class="section b-logo" id="about">
-    <div class="wrap b-logo__grid">
+  <section class="section i-intro" id="about">
+    <div class="wrap i-intro__grid">
+      <h2 class="h2" data-r>We turn messy ground-level data into insights CSR leaders can act on</h2>
+      <div data-r style="--d:.08s">
+        <p class="lead">We are the go-to expert for turning messy, inconsistent ground-level data into clear, actionable insights that CSR heads and foundations can use to make smarter decisions, show impact, and avoid reputational risk.</p>
+        <p>We bring rigour and humanity to data. We bridge the gap between field reality and boardroom strategy.</p>
+        <a class="more" href="https://akshay-eng.github.io/urban-ethnographers/about-us/">Discover our story <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-paper i-svc" id="services">
+    <div class="wrap">
+      <div class="head" data-r><div><h2 class="h2">Services at UE</h2><p class="lead">Leveraging unstructured data with ethnographic insights.</p></div><a class="more" href="https://akshay-eng.github.io/urban-ethnographers/our-services/">All services <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+      <div class="i-svc__grid">
+        <div class="photo" data-r><img src="../shared/img/page-workshop.webp" alt="Dr Padmini Ram with a group of students around a workshop table" loading="lazy"></div>
+        <ul class="i-list"><li><a href="https://akshay-eng.github.io/urban-ethnographers/research-advisory/" data-r><b>01</b><h3 class="h3">Research Advisory</h3><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><p>We provide expert research advice on a broad range of topics and to a wide range of stakeholders.</p></a></li><li><a href="https://akshay-eng.github.io/urban-ethnographers/monitoring-and-evaluation/" data-r><b>02</b><h3 class="h3">Monitoring and Evaluation</h3><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><p>We create standardised frameworks aligned to your vision to ensure efficiency and effectiveness in your evaluation processes.</p></a></li><li><a href="https://akshay-eng.github.io/urban-ethnographers/program-design/" data-r><b>03</b><h3 class="h3">Program Design</h3><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><p>We develop and help execute different programs in the development sector, including CSR initiatives for our corporate clients.</p></a></li><li><a href="https://akshay-eng.github.io/urban-ethnographers/capacity-building/" data-r><b>04</b><h3 class="h3">Capacity Building</h3><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><p>We work with organisations to set up processes and build capacity to improve outcomes.</p></a></li><li><a href="https://akshay-eng.github.io/urban-ethnographers/primary-data-collection/" data-r><b>05</b><h3 class="h3">Primary Data Collection</h3><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><p>We conduct qualitative and quantitative data collection directly from the field through a skilled team of researchers.</p></a></li><li><a href="https://akshay-eng.github.io/urban-ethnographers/engaging-with-universities/" data-r><b>06</b><h3 class="h3">Engaging with Universities</h3><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg><p>We engage with universities to create and implement courses, workshops, and research projects on a wide range of themes.</p></a></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sectors">
+    <div class="wrap">
+      <div class="head" data-r><div><h2 class="h2">Sectors we work in</h2></div></div>
+      <ul class="i-sec"><li data-r style="--d:0.00s"><div class="photo"><img src="../shared/img/education-1.webp" alt="A facilitator in conversation with schoolgirls in uniform, seated on the floor" loading="lazy"></div><p>Education</p></li><li data-r style="--d:0.06s"><div class="photo"><img src="../shared/img/climate-1.webp" alt="The team walking across a green field towards small buildings under a cloudy sky" loading="lazy"></div><p>Climate and Sustainability</p></li><li data-r style="--d:0.12s"><div class="photo"><img src="../shared/img/health-1.webp" alt="A researcher taking notes at a community health and wellbeing camp" loading="lazy"></div><p>Healthcare</p></li><li data-r style="--d:0.00s"><div class="photo"><img src="../shared/img/labour-1.webp" alt="Women workers among stacks of cement bricks at a production site" loading="lazy"></div><p>Labour and Employment</p></li><li data-r style="--d:0.06s"><div class="photo"><img src="../shared/img/gender-2.webp" alt="Young women raising their hands during a group session on the floor" loading="lazy"></div><p>Gender</p></li><li data-r style="--d:0.12s"><div class="photo"><img src="../shared/img/urban-1.webp" alt="Community members gathered around a participatory map drawn on the ground" loading="lazy"></div><p>Urban and Rural Development</p></li></ul>
+    </div>
+  </section>
+
+  <section class="section bg-teal" id="trace">
+    <div class="wrap">
+      <div class="head" data-r><div><h2 class="h2">The UE TRACE process</h2><p class="lead">Each step captures the rhythm of our engagement, from first inquiry to final insight.</p></div></div>
+      <ol class="i-trace"><li data-r><span class="l" aria-hidden="true">T</span><div><h3>Tune In</h3><p class="sub">Clarify the Ask, Surface the Gaps</p></div><p class="t">We begin by listening to the client briefs. We trace the everyday: reading internal documents, field notes, reports, and quiet tensions.</p></li><li data-r><span class="l" aria-hidden="true">R</span><div><h3>Recognise Patterns and Outliers</h3><p class="sub">Ground in Evidence, Hold the Mirror</p></div><p class="t">We embed with communities, frontline workers, and program staff to uncover patterns, outliers, and blind spots.</p></li><li data-r><span class="l" aria-hidden="true">A</span><div><h3>Align the Frame</h3><p class="sub">Connect Strategy, Story, and Stakeholders</p></div><p class="t">We use insight to reframe: refining Theory of Change, strengthening MEAL systems, and aligning internal teams.</p></li><li data-r><span class="l" aria-hidden="true">C</span><div><h3>Craft with Credibility</h3><p class="sub">Design Proposals and Reports that Stand Up to Scrutiny</p></div><p class="t">We translate findings into strategy: sharper proposals, better implementation plans, or grounded recommendations.</p></li><li data-r><span class="l" aria-hidden="true">E</span><div><h3>Extend the Shift</h3><p class="sub">Support, Present, Evolve</p></div><p class="t">We don’t exit after handover. We walk with you through presentations, refinements, and even the next round of design.</p></li></ol>
+    </div>
+  </section>
+
+  <section class="section" id="team">
+    <div class="wrap">
+      <div class="head" data-r><div><h2 class="h2">Meet the Urban Ethnographers team</h2><p class="lead">We are an all-women team that works closely with young professionals entering the social sector.</p></div><a class="more" href="https://akshay-eng.github.io/urban-ethnographers/meet-team/">Meet the whole team <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+      <ul class="i-team"><li data-r style="--d:0.00s"><div class="photo"><img src="../shared/img/padmini-ram.webp" alt="Dr Padmini Ram" loading="lazy"></div><h3>Dr Padmini Ram</h3><p>Founding Director</p></li><li data-r style="--d:0.05s"><div class="photo"><img src="../shared/img/team/videhi-bhamidi.webp" alt="Videhi Bhamidi" loading="lazy"></div><h3>Videhi Bhamidi</h3><p>Advisor, Didactics and Innovations</p></li><li data-r style="--d:0.10s"><div class="photo"><img src="../shared/img/team/tanya-toshali.webp" alt="Tanya Toshali" loading="lazy"></div><h3>Tanya Toshali</h3><p>Head of Programs</p></li><li data-r style="--d:0.15s"><div class="photo"><img src="../shared/img/team/nandini-mangalore.webp" alt="Nandini Mangalore" loading="lazy"></div><h3>Nandini Mangalore</h3><p>Team Lead, Proposals and Strategy</p></li><li data-r style="--d:0.20s"><div class="photo"><img src="../shared/img/team/shreya-sajeev.webp" alt="Shreya Sajeev" loading="lazy"></div><h3>Shreya Sajeev</h3><p>Team Lead, MEAL</p></li></ul>
+    </div>
+  </section>
+
+  <section class="section bg-paper" id="voices">
+    <div class="wrap">
+      <div class="head" data-r><div><h2 class="h2">Testimonials</h2></div></div>
+      <figure class="i-feature" data-r><div class="photo"><img src="../shared/img/people/anita-gurumurthy.webp" alt="Anita Gurumurthy" loading="lazy"></div><div><blockquote>“Working with Padmini and her team at Urban Ethnographers was one of those rare experiences where you feel genuinely accompanied, not just studied.”</blockquote><figcaption class="person"><span><b>Anita Gurumurthy</b>Executive Director, IT for Change</span></figcaption></div></figure>
+      <div class="i-two"><figure class="quote" data-r><blockquote>“Their ability to move between system intelligence and grounded programme architecture has added real strategic value to our work.”</blockquote><figcaption class="person"><img src="../shared/img/people/rajesh-ar.webp" alt="Rajesh AR" loading="lazy"><span><b>Rajesh AR</b>CEO, LabourNet</span></figcaption></figure><figure class="quote" data-r><blockquote>“Their support blended strategic clarity with methodological rigor, enabling us to generate stronger evidence and make more confident decisions.”</blockquote><figcaption class="person"><img src="../shared/img/people/puja-solanki.webp" alt="Puja Solanki" loading="lazy"><span><b>Puja Solanki</b>Program Manager, Impact Evaluation, Educational Initiatives: Ei</span></figcaption></figure></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="clients-h">
+    <div class="wrap"><h2 class="h3" id="clients-h" style="margin-bottom:24px;color:var(--navy)">Our clients and partners</h2><ul class="logos"><li><img src="../shared/img/logos/03.webp" alt="Ford Foundation" loading="lazy"></li><li><img src="../shared/img/logos/14.webp" alt="University of Oxford" loading="lazy"></li><li><img src="../shared/img/logos/09.webp" alt="Yale University" loading="lazy"></li><li><img src="../shared/img/logos/17.webp" alt="Room to Read" loading="lazy"></li><li><img src="../shared/img/logos/12.webp" alt="Reliance Foundation" loading="lazy"></li><li><img src="../shared/img/logos/23.webp" alt="LabourNet" loading="lazy"></li><li><img src="../shared/img/logos/31.webp" alt="United Nations" loading="lazy"></li><li><img src="../shared/img/logos/06.webp" alt="CHRIST (Deemed to be University)" loading="lazy"></li><li><img src="../shared/img/logos/01.webp" alt="Central Square Foundation" loading="lazy"></li><li><img src="../shared/img/logos/15.webp" alt="Educational Initiatives" loading="lazy"></li><li><img src="../shared/img/logos/21.webp" alt="University of Cambridge" loading="lazy"></li><li><img src="../shared/img/logos/00.webp" alt="Myrada" loading="lazy"></li></ul></div>
+  </section>
+
+  <section class="section bg-paper" id="contact">
+    <div class="wrap contact">
       <div data-r>
-        <h2 class="h2">The thinking behind our logo</h2>
-        <p class="lead">The Urban Ethnographers logo is built on a simple premise: people share structural similarities, but differ in lived experience.</p>
-        <strong>This is where ethnographic inquiry begins.</strong>
+        <div class="rule"></div>
+        <h2 class="h2 ">Let’s join hands to achieve our goal</h2>
+        <p class="lead" style="margin-top:16px">Let us help you with your service needs.</p>
+        <dl class="contact__dl">
+          <div><dt>Email</dt><dd><a href="mailto:contact@urbanethnographers.in">contact@urbanethnographers.in</a></dd></div>
+          <div><dt>Office</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=1098%2C+10th+Main%2C+5th+A+Cross%2C+Hampinagar%2C+RPC+Layout%2C+Bengaluru+560104">1098, 10th Main, 5th A Cross, Hampinagar, RPC Layout, Bengaluru-560104</a></dd></div>
+        </dl>
       </div>
-      <div class="b-points">
-        <div class="b-point b-point--navy" data-r><p>It centres people without reducing them to caricature</p><span class="mini" aria-hidden="true"></span></div>
-        <div class="b-point b-point--yellow" data-r style="--d:.1s"><p>It signals variation within shared systems</p><span class="mini" aria-hidden="true"></span></div>
-        <div class="b-point b-point--teal" data-r style="--d:.2s"><p>It translates qualitative complexity into something legible and structured</p><span class="mini" aria-hidden="true"></span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="services">
-    <div class="wrap">
-      <div class="b-head" data-r><div><h2 class="h2">Services at UE</h2><p class="lead">Leveraging unstructured data with ethnographic insights.</p></div><a class="btn btn--navy" href="https://akshay-eng.github.io/urban-ethnographers/our-services/">All services<span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></div>
-      <ul class="b-list"><li><a class="b-row" href="https://akshay-eng.github.io/urban-ethnographers/research-advisory/" data-r><b>01</b><h3 class="h3">Research Advisory</h3><p>We provide expert research advice on a broad range of topics and to a wide range of stakeholders.</p><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><span class="peek"><img src="../shared/img/urban-3.webp" alt="A researcher talking with a worker at a small brick-making unit" loading="lazy"></span></a></li><li><a class="b-row" href="https://akshay-eng.github.io/urban-ethnographers/monitoring-and-evaluation/" data-r><b>02</b><h3 class="h3">Monitoring and Evaluation</h3><p>We create standardised frameworks aligned to your vision to ensure efficiency and effectiveness in your evaluation processes.</p><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><span class="peek"><img src="../shared/img/health-1.webp" alt="A researcher taking notes at a community health and wellbeing camp" loading="lazy"></span></a></li><li><a class="b-row" href="https://akshay-eng.github.io/urban-ethnographers/program-design/" data-r><b>03</b><h3 class="h3">Program Design</h3><p>We develop and help execute different programs in the development sector, including CSR initiatives for our corporate clients.</p><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><span class="peek"><img src="../shared/img/climate-2.webp" alt="Field researchers walking down a village lane with community members" loading="lazy"></span></a></li><li><a class="b-row" href="https://akshay-eng.github.io/urban-ethnographers/capacity-building/" data-r><b>04</b><h3 class="h3">Capacity Building</h3><p>We work with organisations to set up processes and build capacity to improve outcomes.</p><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><span class="peek"><img src="../shared/img/gender-1.webp" alt="Women seated in a community hall for a group session" loading="lazy"></span></a></li><li><a class="b-row" href="https://akshay-eng.github.io/urban-ethnographers/primary-data-collection/" data-r><b>05</b><h3 class="h3">Primary Data Collection</h3><p>We conduct qualitative and quantitative data collection directly from the field through a skilled team of researchers.</p><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><span class="peek"><img src="../shared/img/urban-2.webp" alt="A village group around a map drawn in coloured powder on open ground" loading="lazy"></span></a></li><li><a class="b-row" href="https://akshay-eng.github.io/urban-ethnographers/engaging-with-universities/" data-r><b>06</b><h3 class="h3">Engaging with Universities</h3><p>We engage with universities to create and implement courses, workshops, and research projects on a wide range of themes.</p><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><span class="peek"><img src="../shared/img/page-workshop.webp" alt="Dr Padmini Ram with a group of students around a workshop table" loading="lazy"></span></a></li></ul>
-    </div>
-  </section>
-
-  <section class="section b-trace" id="trace">
-    <div class="wrap">
-      <div class="b-head" data-r><div><h2 class="h2">The UE TRACE process</h2><p class="lead">Each step captures the rhythm of our engagement, from first inquiry to final insight.</p></div></div>
-      <ol class="b-line"><li data-r style="--d:0.00s"><span class="node" aria-hidden="true">T</span><h3>Tune In</h3><p class="sub">Clarify the Ask, Surface the Gaps</p><p class="t">We begin by listening to the client briefs. We trace the everyday: reading internal documents, field notes, reports, and quiet tensions.</p></li><li data-r style="--d:0.08s"><span class="node" aria-hidden="true">R</span><h3>Recognise Patterns and Outliers</h3><p class="sub">Ground in Evidence, Hold the Mirror</p><p class="t">We embed with communities, frontline workers, and program staff to uncover patterns, outliers, and blind spots.</p></li><li data-r style="--d:0.16s"><span class="node" aria-hidden="true">A</span><h3>Align the Frame</h3><p class="sub">Connect Strategy, Story, and Stakeholders</p><p class="t">We use insight to reframe: refining Theory of Change, strengthening MEAL systems, and aligning internal teams.</p></li><li data-r style="--d:0.24s"><span class="node" aria-hidden="true">C</span><h3>Craft with Credibility</h3><p class="sub">Design Proposals and Reports that Stand Up to Scrutiny</p><p class="t">We translate findings into strategy: sharper proposals, better implementation plans, or grounded recommendations.</p></li><li data-r style="--d:0.32s"><span class="node" aria-hidden="true">E</span><h3>Extend the Shift</h3><p class="sub">Support, Present, Evolve</p><p class="t">We don’t exit after handover. We walk with you through presentations, refinements, and even the next round of design.</p></li></ol>
-    </div>
-  </section>
-
-  <section class="section b-team" id="team">
-    <div class="wrap">
-      <div class="b-head" data-r><div><h2 class="h2">Meet the Urban Ethnographers team</h2><p class="lead">We are an all-women team that works closely with young professionals entering the social sector.</p></div><a class="btn btn--line btn--plain" href="https://akshay-eng.github.io/urban-ethnographers/meet-team/" style="color:var(--navy)">Meet the whole team</a></div>
-      <ul><li class="b-person" data-r style="--d:0.00s"><figure><span class="hd" aria-hidden="true"></span><div class="bd"><img src="../shared/img/padmini-ram.webp" alt="Dr Padmini Ram" loading="lazy"></div></figure><h3>Dr Padmini Ram</h3><p>Founding Director</p></li><li class="b-person" data-r style="--d:0.06s"><figure><span class="hd" aria-hidden="true"></span><div class="bd"><img src="../shared/img/team/videhi-bhamidi.webp" alt="Videhi Bhamidi" loading="lazy"></div></figure><h3>Videhi Bhamidi</h3><p>Advisor, Didactics and Innovations</p></li><li class="b-person" data-r style="--d:0.12s"><figure><span class="hd" aria-hidden="true"></span><div class="bd"><img src="../shared/img/team/tanya-toshali.webp" alt="Tanya Toshali" loading="lazy"></div></figure><h3>Tanya Toshali</h3><p>Head of Programs</p></li><li class="b-person" data-r style="--d:0.18s"><figure><span class="hd" aria-hidden="true"></span><div class="bd"><img src="../shared/img/team/nandini-mangalore.webp" alt="Nandini Mangalore" loading="lazy"></div></figure><h3>Nandini Mangalore</h3><p>Team Lead, Proposals and Strategy</p></li><li class="b-person" data-r style="--d:0.24s"><figure><span class="hd" aria-hidden="true"></span><div class="bd"><img src="../shared/img/team/shreya-sajeev.webp" alt="Shreya Sajeev" loading="lazy"></div></figure><h3>Shreya Sajeev</h3><p>Team Lead, MEAL</p></li></ul>
-    </div>
-  </section>
-
-  <section class="section b-voices" id="voices">
-    <div class="wrap">
-      <div class="b-head" data-r><div><h2 class="h2">Testimonials</h2><p class="lead">Organizations we have worked with.</p></div></div>
-      <div class="b-cards"><figure class="b-card" data-r style="--d:0.00s"><blockquote>Working with Padmini and her team at Urban Ethnographers was one of those rare experiences where you feel genuinely accompanied, not just studied.</blockquote><figcaption><img src="../shared/img/people/anita-gurumurthy.webp" alt="Anita Gurumurthy" loading="lazy"><span><b>Anita Gurumurthy</b>Executive Director, IT for Change</span></figcaption></figure><figure class="b-card" data-r style="--d:0.08s"><blockquote>Their ability to move between system intelligence and grounded programme architecture has added real strategic value to our work.</blockquote><figcaption><img src="../shared/img/people/rajesh-ar.webp" alt="Rajesh AR" loading="lazy"><span><b>Rajesh AR</b>CEO, LabourNet</span></figcaption></figure><figure class="b-card" data-r style="--d:0.16s"><blockquote>Their support blended strategic clarity with methodological rigor, enabling us to generate stronger evidence and make more confident decisions.</blockquote><figcaption><img src="../shared/img/people/puja-solanki.webp" alt="Puja Solanki" loading="lazy"><span><b>Puja Solanki</b>Program Manager, Impact Evaluation, Educational Initiatives: Ei</span></figcaption></figure></div>
-      <ul class="b-logos"><li><img src="../shared/img/logos/03.webp" alt="Ford Foundation" loading="lazy"></li><li><img src="../shared/img/logos/14.webp" alt="University of Oxford" loading="lazy"></li><li><img src="../shared/img/logos/09.webp" alt="Yale University" loading="lazy"></li><li><img src="../shared/img/logos/17.webp" alt="Room to Read" loading="lazy"></li><li><img src="../shared/img/logos/12.webp" alt="Reliance Foundation" loading="lazy"></li><li><img src="../shared/img/logos/23.webp" alt="LabourNet" loading="lazy"></li><li><img src="../shared/img/logos/31.webp" alt="United Nations" loading="lazy"></li><li><img src="../shared/img/logos/06.webp" alt="CHRIST (Deemed to be University)" loading="lazy"></li><li><img src="../shared/img/logos/01.webp" alt="Central Square Foundation" loading="lazy"></li><li><img src="../shared/img/logos/15.webp" alt="Educational Initiatives" loading="lazy"></li><li><img src="../shared/img/logos/21.webp" alt="University of Cambridge" loading="lazy"></li><li><img src="../shared/img/logos/00.webp" alt="Myrada" loading="lazy"></li></ul>
-    </div>
-  </section>
-
-  <section class="section b-contact" id="contact">
-    <div class="wrap b-contact__grid">
-      <div data-r>
-        <h2 class="h2">Let’s join hands to <em>achieve our goal</em></h2>
-        <p class="lead">Let us help you with your service needs.</p>
-        <div class="b-contact__info"><a href="mailto:contact@urbanethnographers.in">contact@urbanethnographers.in</a><span>1098, 10th Main, 5th A Cross, Hampinagar, RPC Layout, Bengaluru-560104</span></div>
-        <div class="b-contact__mini" aria-hidden="true"><span style="--c:var(--navy-3);--h:54px"></span><span style="--c:var(--yellow);--h:84px"></span><span style="--c:var(--teal);--h:68px"></span></div>
-      </div>
-      <div class="b-contact__card" data-r style="--d:.1s"><form class="form" action="mailto:contact@urbanethnographers.in" method="post" enctype="text/plain">
+      <div class="contact__card" data-r style="--d:.08s"><form class="form" action="mailto:contact@urbanethnographers.in" method="post" enctype="text/plain">
           <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
           <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
           <div class="field"><label for="f-org">Organization name</label><input id="f-org" name="organization" autocomplete="organization"></div>
           <div class="field"><label for="f-sub">Subject</label><select id="f-sub" name="subject" required><option value="">Select a service</option><option>Research advisory</option><option>CSR Proposal Development</option><option>Monitoring &amp; Evaluation</option><option>Content Development</option><option>Capacity Building</option><option>Engaging with Universities</option><option>Primary Data Collection</option><option>Impact Reporting</option><option>Third Party Assessments</option></select></div>
           <div class="field full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="4" required></textarea></div>
-          <button class="btn btn--navy" type="submit">Get a quote<span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
+          <button class="btn btn--primary" type="submit">Get a quote <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
         </form></div>
     </div>
   </section>
@@ -435,7 +380,7 @@ l-42 0 6 -46 c7 -68 48 -106 120 -112 105 -8 149 41 148 170 0 91 -14 111
 -24 l46 0 -7 37 c-10 55 -32 91 -65 108 -40 21 -108 19 -146 -4z"/>
 </g>
 </svg>
-</a><address>1098, 10th Main, 5th A Cross, Hampinagar, RPC Layout, Bengaluru-560104</address></div>
+</a><p>1098, 10th Main, 5th A Cross, Hampinagar, RPC Layout, Bengaluru-560104</p></div>
       <div><h4>About Us</h4><ul><li><a href="https://akshay-eng.github.io/urban-ethnographers/about-us/">Who Are We</a></li><li><a href="https://akshay-eng.github.io/urban-ethnographers/about-us/#whyurban">Why Study Urban?</a></li><li><a href="https://akshay-eng.github.io/urban-ethnographers/meet-our-director/">Meet Our Director</a></li><li><a href="https://akshay-eng.github.io/urban-ethnographers/meet-team/">Meet Our Team</a></li></ul></div>
       <div><h4>Our Services</h4><ul><li><a href="https://akshay-eng.github.io/urban-ethnographers/research-advisory/">Research Advisory</a></li><li><a href="https://akshay-eng.github.io/urban-ethnographers/monitoring-and-evaluation/">Monitoring and Evaluation</a></li><li><a href="https://akshay-eng.github.io/urban-ethnographers/capacity-building/">Capacity Building</a></li><li><a href="https://akshay-eng.github.io/urban-ethnographers/our-services/">All services</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:contact@urbanethnographers.in">contact@urbanethnographers.in</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=1098%2C+10th+Main%2C+5th+A+Cross%2C+Hampinagar%2C+RPC+Layout%2C+Bengaluru+560104">Find us on the map</a></li><li><a href="https://akshay-eng.github.io/urban-ethnographers/careers/">Careers</a></li></ul></div>
