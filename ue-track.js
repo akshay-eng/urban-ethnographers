@@ -40,7 +40,7 @@
   // sections: the page's top-level blocks, named by their heading
   const nameOf = (el, i) => {
     const h = el.querySelector('h1, h2, h3');
-    const t = (el.getAttribute('aria-label') || (h && h.textContent) || el.id || el.className || '').replace(/\s+/g, ' ').trim();
+    const t = (el.getAttribute('aria-label') || (h && (h.innerText || h.textContent)) || el.id || el.className || '').replace(/\s+/g, ' ').trim();
     return (t || `Block ${i + 1}`).slice(0, 70);
   };
   const watchSections = () => {
@@ -59,14 +59,17 @@
   };
 
   const leave = (type) => { if (pv) push(type, { dur: engaged(), scroll: Math.max(maxScroll, scrollPct()) }); };
-  const pageview = () => {
+  const pageview = (routed) => {
     path = page(); pv = rid(); visible = 0; visFrom = document.visibilityState === 'visible' ? Date.now() : 0; maxScroll = scrollPct(); seen = new Set();
     let ref = '';
     if (sess.first && document.referrer) { try { const r = new URL(document.referrer); if (r.host !== location.host) ref = r.host.replace(/^www\./, ''); } catch {} }
     const u = new URLSearchParams(location.search).get('utm_source');
     sess.first = false;
     push('pageview', { title: document.title, ref: u ? `utm:${u}` : ref });
-    setTimeout(watchSections, 400); setTimeout(watchSections, 1800);
+    // after an in-site route change the old page stays on screen through the transition: wait for the new one
+    io && io.disconnect();
+    const first = routed ? 1300 : 400;
+    setTimeout(() => { if (path === page()) watchSections(); }, first); setTimeout(() => { if (path === page()) watchSections(); }, first + 1600);
     flush();
   };
 
@@ -102,7 +105,7 @@
   }, true);
 
   // single-page navigation (the main site's router)
-  const onRoute = () => { if (page() !== path) { leave('leave'); pageview(); } };
+  const onRoute = () => { if (page() !== path) { leave('leave'); pageview(true); } };
   for (const m of ['pushState', 'replaceState']) {
     const orig = history[m];
     history[m] = function (...a) { const r = orig.apply(this, a); setTimeout(onRoute, 0); return r; };
