@@ -80,6 +80,7 @@
   });
   addEventListener('pagehide', () => { leave('leave'); flush(true); });
   setInterval(() => { if (document.visibilityState === 'visible' && pv) leave('ping'); flush(); }, 20000);
+  setInterval(() => flush(), 5000);
 
   // clicks: what was clicked, in which section, and where on the page (x as % of the width, y in page pixels)
   document.addEventListener('click', (ev) => {
